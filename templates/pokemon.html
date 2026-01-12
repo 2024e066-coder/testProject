@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>ポケモン検索</title>
+</head>
+<body>
+
+<h1>ポケモン検索</h1>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="pikachu や ditto を入力">
+    <button type="submit">検索</button>
+</form>
+
+<hr>
+
+{% if error %}
+    <p style="color:red;">{{ error }}</p>
+{% endif %}
+
+{% if pokemon %}
+    <h2>{{ pokemon.name|title }} の情報</h2>
+    <img src="{{ pokemon.image }}" alt="{{ pokemon.name }}">
+
+    <h3>タイプ</h3>
+    <ul>
+        {% for t in pokemon.types %}
+            <li>{{ t }}</li>
+        {% endfor %}
+    </ul>
+
+    <p>高さ: {{ pokemon.height }}</p>
+    <p>重さ: {{ pokemon.weight }}</p>
+    <p>初期経験値: {{ pokemon.base_experience }}</p>
+{% endif %}
+
+</body>
+</html>
